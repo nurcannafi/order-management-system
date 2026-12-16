@@ -65,6 +65,7 @@ services:
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: postgres
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      JWT_SECRET: Zm9yLXRoaXMtZGVtby1wcm9qZWN0LXVzZS1hLWxvbmctcmFuZG9tLXNlY3JldC1rZXk=
     depends_on:
       - postgres-order
       - kafka

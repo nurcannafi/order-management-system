@@ -1,5 +1,6 @@
 package com.example.orderservice.service;
 
+import com.example.orderservice.dto.CreateOrderRequest;
 import com.example.orderservice.entity.Order;
 import com.example.orderservice.event.OrderCreatedEvent;
 import com.example.orderservice.repository.OrderRepository;
@@ -17,7 +18,11 @@ public class OrderService {
     private final OrderRepository orderRepository;
     private final KafkaTemplate<String, Object> kafkaTemplate;
 
-    public Order createOrder(Order order) {
+    public Order createOrder(CreateOrderRequest request, String username) {
+        Order order = new Order();
+        order.setProductName(request.productName());
+        order.setQuantity(request.quantity());
+        order.setUsername(username);
         order.setStatus("PENDING");
         order.setCreatedAt(LocalDateTime.now());
         Order saved = orderRepository.save(order);
@@ -27,6 +32,10 @@ public class OrderService {
         kafkaTemplate.send("order-events", event);
 
         return saved;
+    }
+
+    public List<Order> getOrdersByUsername(String username) {
+        return orderRepository.findByUsername(username);
     }
 
     public void updateOrderStatus(Long orderId, String status) {
